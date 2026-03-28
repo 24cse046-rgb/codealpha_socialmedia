@@ -1,0 +1,18 @@
+<h1>{{ profile.user.username }}'s Profile</h1>
+
+<p>{{ profile.bio }}</p>
+
+{% if profile.profile_pic %}
+    <img src="{{ profile.profile_pic.url }}" width="100">
+{% else %}
+    <p>No profile image uploaded</p>
+{% endif %}
+
+<hr>
+
+<h2>Posts</h2>
+
+{% for post in posts %}
+<div>
+    <p>{{ post.content }}</p>
+{% endfor %}
